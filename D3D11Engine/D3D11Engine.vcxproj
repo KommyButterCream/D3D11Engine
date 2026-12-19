@@ -71,9 +71,15 @@
     <ClInclude Include="..\Device\D3D11Device.h" />
     <ClInclude Include="..\Device\D3D11ImmediateContextGate.h" />
     <ClInclude Include="..\Device\ID3D11ImmediateContextGate.h" />
+    <ClInclude Include="..\Direct2D\D2DRenderContext.h" />
+    <ClInclude Include="..\Render\D3D11RenderEngine.h" />
+    <ClInclude Include="..\Render\D3D11SwapChain.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Device\D3D11Device.cpp" />
+    <ClCompile Include="..\Direct2D\D2DRenderContext.cpp" />
+    <ClCompile Include="..\Render\D3D11RenderEngine.cpp" />
+    <ClCompile Include="..\Render\D3D11SwapChain.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

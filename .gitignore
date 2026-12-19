@@ -14,6 +14,7 @@ obj/
 # 검증 하네스 (로컬 전용, 커밋하지 않는다)
 /tools/
 /tests/D3D11DeviceTests.*
+/tests/D3D11RenderTests.*
 /D3D11Engine.Local.slnx
 
 # 셰이더 컴파일 산출물
