@@ -13,6 +13,8 @@ obj/
 
 # 검증 하네스 (로컬 전용, 커밋하지 않는다)
 /tools/
+/tests/D3D11DeviceTests.*
+/D3D11Engine.Local.slnx
 
 # 셰이더 컴파일 산출물
 # FxCompile 이 $(SolutionDir)Shaders\ 로 떨어뜨린다. 빌드 구성마다 내용이 바뀐다.
