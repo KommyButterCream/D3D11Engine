@@ -141,7 +141,7 @@ namespace D3D11Engine
 		}
 
 		// 앞선 그리기 코드가 바꾼 좌표계와 합성 상태를 초기화한다.
-		constexpr D2D1_MATRIX_3X2_F identity{1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+		constexpr D2D1_MATRIX_3X2_F identity{ 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
 		m_context->SetTarget(m_target.Get());
 		m_context->SetDpi(96.0f, 96.0f);
 		m_context->SetUnitMode(D2D1_UNIT_MODE_DIPS);

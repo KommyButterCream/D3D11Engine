@@ -34,7 +34,7 @@ namespace D3D11Engine
 		}
 
 		const D3D_DRIVER_TYPE driverType = config.m_adapter ? D3D_DRIVER_TYPE_UNKNOWN : D3D_DRIVER_TYPE_HARDWARE;
-		const D3D_FEATURE_LEVEL levels[] = {config.m_maxFeatureLevel, D3D_FEATURE_LEVEL_11_0};
+		const D3D_FEATURE_LEVEL levels[] = { config.m_maxFeatureLevel, D3D_FEATURE_LEVEL_11_0 };
 		const UINT levelCount = config.m_maxFeatureLevel == D3D_FEATURE_LEVEL_11_1 ? 2u : 1u;
 		UINT flags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
 

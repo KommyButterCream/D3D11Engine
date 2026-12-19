@@ -45,6 +45,6 @@ namespace D3D11Engine
 		}
 
 		std::mutex m_mutex;
-		std::atomic_bool m_enabled{false};
+		std::atomic_bool m_enabled{ false };
 	};
 }
