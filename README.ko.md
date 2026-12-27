@@ -2,6 +2,13 @@
 
 [English](README.md) · **한국어**
 
+![C++20](https://img.shields.io/badge/C%2B%2B20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Windows x64](https://img.shields.io/badge/Windows%20x64-07689F?style=flat-square)
+![Direct3D 11](https://img.shields.io/badge/Direct3D%2011-107C41?style=flat-square)
+![Direct2D](https://img.shields.io/badge/Direct2D-107C41?style=flat-square)
+![DirectWrite](https://img.shields.io/badge/DirectWrite-107C41?style=flat-square)
+[![MIT License](https://img.shields.io/badge/License-MIT-238636?style=flat-square)](LICENSE.txt)
+
 D3D11Engine은 Direct3D 11 장치를 관리하고 Windows 창에 렌더링하는 C++20 정적 라이브러리입니다. 같은 렌더 타깃에 Direct2D 도형과 DirectWrite 텍스트를 그릴 수 있습니다.
 
 ## 주요 기능과 API
