@@ -1,26 +1,46 @@
 # D3D11Engine
 
-## 프로젝트 설명
+**English** · [한국어](README.ko.md)
 
-Direct3D 11 렌더링 엔진 DLL이다. 장치와 렌더링 컨텍스트를 관리하며 Direct2D·DirectWrite 연동, 2D 카메라, 폰트 관리를 제공한다.
+D3D11Engine is a C++20 static library for managing Direct3D 11 devices and rendering to a Windows desktop window. It supports Direct2D drawing and DirectWrite text on the same render target.
 
-## 빌드 환경
+## Features and API
 
-- Windows 10 또는 11 x64 및 Windows SDK
-- Visual Studio 2026의 **C++를 사용한 데스크톱 개발** 워크로드와 MSVC v145
-- C++20
+| API | Purpose |
+|---|---|
+| [D3D11Device](Device/D3D11Device.h) | Choose an adapter and configure immediate context access. |
+| [D3D11RenderEngine](Render/D3D11RenderEngine.h) | Initialize a window, resize the render target and present frames. |
+| [D2DRenderContext](Direct2D/D2DRenderContext.h) | Draw 2D content and text over a Direct3D surface. |
 
-## 저장소 배치와 빌드
+## Requirements
 
-다음 폴더를 같은 상위 폴더에 배치한다.
+- Windows 10 or 11 x64 and the Windows SDK
+- Visual Studio 2026 with **Desktop development with C++**, C++20 and MSVC v145
+- A Direct3D 11 capable graphics device for rendering or capture
+- No additional third-party SDK or custom environment variable is required.
 
-```text
-Module/
-├─ Core/
-├─ D3D11EngineInterface/
-└─ D3D11Engine/
+## Build
+
+From the repository root, build [D3D11Engine.slnx](D3D11Engine.slnx) in **Developer PowerShell for VS 2026**.
+
+```powershell
+msbuild D3D11Engine.slnx /p:Configuration=Release /p:Platform=x64 /p:PreferredToolArchitecture=x64
 ```
 
-Visual Studio 2026에서 `D3D11Engine.sln`을 열고 `Debug|x64` 또는 `Release|x64`로 빌드한다. 결과 DLL은 솔루션의 `x64/Debug/` 또는 `x64/Release/`에 생성된다.
+**Output** · `bin/x64/Release/D3D11Engine.lib`
 
-빌드한 솔루션의 `Shaders/`에 HLSL 컴파일 결과(`.cso`)가 생성된다.
+For a debug build, replace `Release` with `Debug` in the command and output path.
+
+## Integration
+
+Link `D3D11Engine.lib`. Call `D3D11RenderEngine::Initialize` with a valid `HWND` and check the `HRESULT`. Begin the 3D pass with `BeginD3D`. For an overlay, pair `BeginD2D` with `EndD2D` before `Present`. Forward size changes to `Resize` and stop workers before `Shutdown`.
+
+## Related project
+
+[HoloLink](https://github.com/KommyButterCream/HoloLink) · [SessionDevice.cpp](https://github.com/KommyButterCream/HoloLink/blob/main/src/HoloLink.Runtime/SessionDevice.cpp)
+
+See how HoloLink creates a device for a streaming session.
+
+## License
+
+[MIT](LICENSE.txt) · Copyright (c) 2026 RYLYNN
